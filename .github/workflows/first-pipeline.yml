@@ -1,0 +1,20 @@
+name: Minha Primeira Pipeline
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  hello-world:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Exibir mensagem
+        run: echo "Minha primeira pipeline está funcionando!"
+
+      - name: Exibir data
+        run: date
+
+      - name: Exibir sistema operacional
+        run: uname -a
