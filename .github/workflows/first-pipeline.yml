@@ -9,22 +9,26 @@ on:
     branches:
       - main
 
+permissions:
+  contents: read
+
 jobs:
   build:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Simular Build
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Preparar aplicação
         run: |
-          echo "Iniciando compilação..."
+          echo "Preparando TaskFlow Web..."
           mkdir -p dist
-          echo "Versão 2.0.0 da aplicação" > dist/app.txt
-          echo "Build concluído!"
+          cp -r site/. dist/
 
       - name: Publicar Artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-pages-artifact@v4
         with:
-          name: minha-aplicacao
           path: dist/
 
   test:
@@ -32,24 +36,30 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Executar testes
-        run: echo "Todos os testes passaram!"
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validar HTML
+        run: |
+          echo "Validando aplicação..."
+          test -f site/index.html
+          grep -q "TaskFlow Web" site/index.html
+          echo "Validação concluída!"
 
   deploy:
-    needs: test
-    if: github.event_name == 'push'
+    needs: [build, test]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
 
-    steps:
-      - name: Baixar Artifact
-        uses: actions/download-artifact@v4
-        with:
-          name: minha-aplicacao
-          path: dist/
+    permissions:
+      pages: write
+      id-token: write
 
-      - name: Simular Deploy
-        run: |
-          echo "Iniciando deploy..."
-          echo "Conteúdo do arquivo recebido:"
-          cat dist/app.txt
-          echo "Deploy simulado com sucesso!"
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Deploy no GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
