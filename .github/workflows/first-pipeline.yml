@@ -44,7 +44,7 @@ jobs:
         with:
           node-version: "22"
 
-      - name: Executar testes automatizados
+      - name: Executar teste automatizado
         run: node --test tests/*.test.js
 
       - name: Confirmar testes
