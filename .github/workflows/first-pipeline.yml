@@ -11,10 +11,17 @@ jobs:
 
     steps:
       - name: Simular Build
-        run: echo "Compilando a aplicação..."
+        run: |
+          echo "Iniciando compilação..."
+          mkdir -p dist
+          echo "Versão 1.0.0 da aplicação" > dist/app.txt
+          echo "Build concluído!"
 
-      - name: Finalizar Build
-        run: echo "Build concluído com sucesso!"
+      - name: Publicar Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: minha-aplicacao
+          path: dist/
 
   test:
     needs: build
@@ -22,9 +29,6 @@ jobs:
 
     steps:
       - name: Executar testes
-        run: echo "Executando testes automatizados..."
-
-      - name: Finalizar testes
         run: echo "Todos os testes passaram!"
 
   deploy:
@@ -32,8 +36,15 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Simular Deploy
-        run: echo "Publicando aplicação no ambiente DEV..."
+      - name: Baixar Artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: minha-aplicacao
+          path: dist/
 
-      - name: Finalizar Deploy
-        run: echo "Deploy realizado com sucesso!"
+      - name: Simular Deploy
+        run: |
+          echo "Iniciando deploy..."
+          echo "Conteúdo do arquivo recebido:"
+          cat dist/app.txt
+          echo "Deploy simulado com sucesso!"
