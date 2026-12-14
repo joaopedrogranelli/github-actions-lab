@@ -1,4 +1,4 @@
-name: Minha Primeira Pipeline
+name: CI/CD Lab
 
 on:
   push:
@@ -6,15 +6,34 @@ on:
       - main
 
 jobs:
-  hello-world:
+  build:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Exibir mensagem
-        run: echo "Minha primeira pipeline está funcionando!"
+      - name: Simular Build
+        run: echo "Compilando a aplicação..."
 
-      - name: Exibir data
-        run: date
+      - name: Finalizar Build
+        run: echo "Build concluído com sucesso!"
 
-      - name: Exibir sistema operacional
-        run: uname -a
+  test:
+    needs: build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Executar testes
+        run: echo "Executando testes automatizados..."
+
+      - name: Finalizar testes
+        run: echo "Todos os testes passaram!"
+
+  deploy:
+    needs: test
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Simular Deploy
+        run: echo "Publicando aplicação no ambiente DEV..."
+
+      - name: Finalizar Deploy
+        run: echo "Deploy realizado com sucesso!"
