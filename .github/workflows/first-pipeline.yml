@@ -14,6 +14,9 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
+      - name: Simular falha no Build
+        run: exit 1
+
       - name: Simular Build
         run: |
           echo "Iniciando compilação..."
