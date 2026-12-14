@@ -39,12 +39,16 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Validar HTML
-        run: |
-          echo "Validando aplicação..."
-          test -f site/index.html
-          grep -q "TaskFlow Web" site/index.html
-          echo "Validação concluída!"
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Executar testes automatizados
+        run: node --test tests/*.test.js
+
+      - name: Confirmar testes
+        run: echo "Todos os testes passaram!"
 
   deploy:
     needs: [build, test]
