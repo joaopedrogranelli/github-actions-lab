@@ -5,6 +5,10 @@ on:
     branches:
       - main
 
+  pull_request:
+    branches:
+      - main
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -14,7 +18,7 @@ jobs:
         run: |
           echo "Iniciando compilação..."
           mkdir -p dist
-          echo "Versão 1.0.0 da aplicação" > dist/app.txt
+          echo "Versão 2.0.0 da aplicação" > dist/app.txt
           echo "Build concluído!"
 
       - name: Publicar Artifact
