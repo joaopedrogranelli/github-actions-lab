@@ -3,6 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
     <title>TaskFlow Web</title>
 
     <style>
@@ -10,7 +11,6 @@
         font-family: Arial, sans-serif;
         background: #f4f6f8;
         padding: 40px;
-        text-align: center;
       }
 
       .container {
@@ -22,13 +22,44 @@
         box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
       }
 
+      h1 {
+        text-align: center;
+      }
+
+      .task-form {
+        display: flex;
+        gap: 10px;
+      }
+
+      input {
+        flex: 1;
+        min-width: 0;
+        padding: 10px;
+      }
+
       button {
         background: #2563eb;
         color: white;
         border: none;
-        padding: 12px 20px;
+        padding: 12px;
         border-radius: 6px;
         cursor: pointer;
+      }
+
+      ul {
+        padding: 0;
+        list-style: none;
+      }
+
+      li {
+        background: #f1f5f9;
+        padding: 12px;
+        margin-top: 8px;
+        border-radius: 6px;
+      }
+
+      #message {
+        color: #dc2626;
       }
     </style>
   </head>
@@ -37,20 +68,51 @@
     <div class="container">
       <h1>🚀 TaskFlow Web</h1>
 
-      <p>Minha primeira aplicação com CI/CD!</p>
+      <p>Gerencie suas tarefas com facilidade.</p>
 
-      <h3>Versão 1.0.0</h3>
+      <form id="taskForm" class="task-form">
+        <input
+          type="text"
+          id="taskInput"
+          placeholder="Digite uma tarefa"
+          aria-label="Título da tarefa"
+        />
 
-      <button onclick="showMessage()">Testar aplicação</button>
+        <button type="submit">Adicionar</button>
+      </form>
 
-      <p id="message"></p>
+      <p id="message" role="alert"></p>
+
+      <h3>Minhas tarefas</h3>
+
+      <ul id="taskList"></ul>
     </div>
 
+    <script src="js/tasks.js"></script>
+
     <script>
-      function showMessage() {
-        document.getElementById("message").innerText =
-          "Aplicação funcionando com sucesso!";
-      }
+      const taskForm = document.getElementById("taskForm");
+      const taskInput = document.getElementById("taskInput");
+      const taskList = document.getElementById("taskList");
+      const message = document.getElementById("message");
+
+      taskForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        try {
+          const task = createTask(taskInput.value);
+
+          const li = document.createElement("li");
+          li.textContent = task.title;
+
+          taskList.appendChild(li);
+
+          taskInput.value = "";
+          message.textContent = "";
+        } catch (error) {
+          message.textContent = error.message;
+        }
+      });
     </script>
   </body>
 </html>
